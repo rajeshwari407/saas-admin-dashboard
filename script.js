@@ -461,3 +461,18 @@ if (notificationBtn) {
     });
 }
 
+// Sidebar Navigation Functionality
+
+const sidebarLinks = document.querySelectorAll(".sidebar nav a");
+
+sidebarLinks.forEach(function (link) {
+    link.addEventListener("click", function () {
+
+        sidebarLinks.forEach(function (item) {
+            item.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+    });
+});
