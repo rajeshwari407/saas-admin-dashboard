@@ -4,9 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard</title>
+    <title>DashPro - Admin Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <div class="dashboard">
@@ -27,12 +28,14 @@
         <!-- Main Content -->
         <main class="main-content">
 
+            <!-- Header -->
             <header>
                 <h1>Dashboard Overview</h1>
                 <p>Welcome back, Admin!</p>
-                 <button type="button" id="notificationBtn">
-        🔔 Notifications
-    </button>
+
+                <button type="button" id="notificationBtn">
+                    🔔 Notifications
+                </button>
             </header>
 
             <!-- Statistics Cards -->
@@ -45,7 +48,7 @@
 
                 <div class="card">
                     <h3>Total Users</h3>
-                      <h2 id="totalUsers">4</h2>
+                    <h2 id="totalUsers">4</h2>
                 </div>
 
                 <div class="card">
@@ -60,134 +63,172 @@
 
             </section>
 
-<!-- Revenue Analytics -->
-<section class="analytics-section">
+            <!-- Revenue Analytics -->
+            <section class="analytics-section">
 
-    <h2>Revenue Analytics</h2>
+                <h2>Revenue Analytics</h2>
 
-    <div class="chart-container">
-        <canvas id="revenueChart"></canvas>
-    </div>
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
 
-</section>
+            </section>
 
-<!-- Recent Transactions -->
+            <!-- Recent Transactions -->
+            <section class="transactions-section">
 
-<section class="transactions-section">
+                <h2>Recent Transactions</h2>
 
-    <h2>Recent Transactions</h2>
+                <div class="table-container">
 
-    <div class="table-container">
-        <table>
-            <thead>
-                <tr>
-                    <th>Transaction ID</th>
-                    <th>Customer</th>
-                    <th>Amount</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
 
-            <tbody>
-                <tr>
-                    <td>#TRX001</td>
-                    <td>Rahul Sharma</td>
-                    <td>$250</td>
-                    <td><span class="status paid">Paid</span></td>
-                </tr>
+                        <tbody>
+                            <tr>
+                                <td>#TRX001</td>
+                                <td>Rahul Sharma</td>
+                                <td>$250</td>
+                                <td>
+                                    <span class="status paid">Paid</span>
+                                </td>
+                            </tr>
 
-                <tr>
-                    <td>#TRX002</td>
-                    <td>Priya Patel</td>
-                    <td>$180</td>
-                    <td><span class="status pending">Pending</span></td>
-                </tr>
+                            <tr>
+                                <td>#TRX002</td>
+                                <td>Priya Patel</td>
+                                <td>$180</td>
+                                <td>
+                                    <span class="status pending">Pending</span>
+                                </td>
+                            </tr>
 
-                <tr>
-                    <td>#TRX003</td>
-                    <td>Amit Kumar</td>
-                    <td>$420</td>
-                    <td><span class="status paid">Paid</span></td>
-                </tr>
+                            <tr>
+                                <td>#TRX003</td>
+                                <td>Amit Kumar</td>
+                                <td>$420</td>
+                                <td>
+                                    <span class="status paid">Paid</span>
+                                </td>
+                            </tr>
 
-                <tr>
-                    <td>#TRX004</td>
-                    <td>Neha Singh</td>
-                    <td>$120</td>
-                    <td><span class="status failed">Failed</span></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+                            <tr>
+                                <td>#TRX004</td>
+                                <td>Neha Singh</td>
+                                <td>$120</td>
+                                <td>
+                                    <span class="status failed">Failed</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
 
-</section>
+                </div>
 
-           
-<!-- Recent Users -->
-<section class="users-section">
+            </section>
 
-    <h2>Recent Users</h2>
+            <!-- Recent Users -->
+            <section class="users-section">
 
-    <button id="addUserBtn">+ Add User</button>
+                <h2>Recent Users</h2>
 
-    <!-- Add User Form -->
-    <div id="addUserForm" style="display: none;">
+                <button id="addUserBtn" type="button">
+                    + Add User
+                </button>
 
-        <h3>Add New User</h3>
+                <!-- Add User Form -->
+                <div id="addUserForm" style="display: none;">
 
-        <input type="text" id="newUserName" placeholder="Enter full name">
+                    <h3>Add New User</h3>
 
-        <input type="email" id="newUserEmail" placeholder="Enter email address">
+                    <input
+                        type="text"
+                        id="newUserName"
+                        placeholder="Enter full name"
+                    >
 
-        <select id="newUserStatus">
-            <option value="Active">Active</option>
-            <option value="Pending">Pending</option>
-            <option value="Inactive">Inactive</option>
-        </select>
+                    <input
+                        type="email"
+                        id="newUserEmail"
+                        placeholder="Enter email address"
+                    >
 
-        <p id="addUserError" style="color: red; display: none;"></p>
+                    <select id="newUserStatus">
+                        <option value="Active">Active</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
 
-        <button id="saveUserBtn" type="button">Save User</button>
+                    <p id="addUserError" style="color: red; display: none;"></p>
 
-        <button id="cancelAddUserBtn" type="button">Cancel</button>
+                    <button id="saveUserBtn" type="button">
+                        Save User
+                    </button>
 
-    </div>
+                    <button id="cancelAddUserBtn" type="button">
+                        Cancel
+                    </button>
 
-    <!-- Edit User Form -->
-    <div id="editUserForm" style="display: none;">
+                </div>
 
-        <h3>Edit User</h3>
+                <!-- Edit User Form -->
+                <div id="editUserForm" style="display: none;">
 
-        <input type="text" id="editUserName" placeholder="Enter full name">
+                    <h3>Edit User</h3>
 
-        <input type="email" id="editUserEmail" placeholder="Enter email address">
+                    <input
+                        type="text"
+                        id="editUserName"
+                        placeholder="Enter full name"
+                    >
 
-        <select id="editUserStatus">
-            <option value="Active">Active</option>
-            <option value="Pending">Pending</option>
-            <option value="Inactive">Inactive</option>
-        </select>
+                    <input
+                        type="email"
+                        id="editUserEmail"
+                        placeholder="Enter email address"
+                    >
 
-        <button id="updateUserBtn" type="button">Save Changes</button>
+                    <select id="editUserStatus">
+                        <option value="Active">Active</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
 
-        <button id="cancelEditBtn" type="button">Cancel</button>
+                    <button id="updateUserBtn" type="button">
+                        Save Changes
+                    </button>
 
-    </div>
-</section>
+                    <button id="cancelEditBtn" type="button">
+                        Cancel
+                    </button>
 
-   
+                </div>
+
+                <!-- Search Users -->
                 <input
-    type="text"
-    id="userSearch"
-    placeholder="Search users..."
->
-     <select id="userStatusFilter">
-    <option value="All">All Users</option>
-    <option value="Active">Active</option>
-    <option value="Pending">Pending</option>
-    <option value="Inactive">Inactive</option>
-</select> 
+                    type="text"
+                    id="userSearch"
+                    placeholder="Search users..."
+                >
+
+                <!-- Filter Users -->
+                <select id="userStatusFilter">
+                    <option value="All">All Users</option>
+                    <option value="Active">Active</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+
+                <!-- Users Table -->
                 <table>
+
                     <thead>
                         <tr>
                             <th>Name</th>
@@ -199,84 +240,113 @@
                     </thead>
 
                     <tbody>
+
                         <tr>
                             <td>Rahul Sharma</td>
                             <td>rahul@gmail.com</td>
-                            <td><span class="status active-status">Active</span></td>
+                            <td>
+                                <span class="status active-status">Active</span>
+                            </td>
                             <td>Dec 10, 2026</td>
                             <td>
                                 <button class="editUserBtn">Edit</button>
                                 <button class="viewUserBtn">View</button>
                                 <button class="deleteUserBtn">Delete</button>
                             </td>
-
                         </tr>
 
                         <tr>
                             <td>Priya Patel</td>
                             <td>priya@gmail.com</td>
-                            <td><span class="status pending-status">Pending</span></td>
+                            <td>
+                                <span class="status pending-status">Pending</span>
+                            </td>
                             <td>Dec 12, 2026</td>
-                            <td><button class="editUserBtn">Edit</button>
+                            <td>
+                                <button class="editUserBtn">Edit</button>
                                 <button class="viewUserBtn">View</button>
-                            <button class="deleteUserBtn">Delete</button>
-                        </td>
+                                <button class="deleteUserBtn">Delete</button>
+                            </td>
                         </tr>
 
                         <tr>
                             <td>Amit Verma</td>
                             <td>amit@gmail.com</td>
-                            <td><span class="status active-status">Active</span></td>
+                            <td>
+                                <span class="status active-status">Active</span>
+                            </td>
                             <td>Dec 14, 2026</td>
-                            <td><button class="editUserBtn">Edit</button>
+                            <td>
+                                <button class="editUserBtn">Edit</button>
                                 <button class="viewUserBtn">View</button>
-                            <button class="deleteUserBtn">Delete</button>
-                        </td>
+                                <button class="deleteUserBtn">Delete</button>
+                            </td>
                         </tr>
 
                         <tr>
                             <td>Sneha Joshi</td>
                             <td>sneha@gmail.com</td>
-                            <td><span class="status inactive-status">Inactive</span></td>
+                            <td>
+                                <span class="status inactive-status">Inactive</span>
+                            </td>
                             <td>Dec 15, 2026</td>
-                            <td><button class="editUserBtn">Edit</button>
+                            <td>
+                                <button class="editUserBtn">Edit</button>
                                 <button class="viewUserBtn">View</button>
-                            <button class="deleteUserBtn">Delete</button></td>
+                                <button class="deleteUserBtn">Delete</button>
+                            </td>
                         </tr>
+
                     </tbody>
+
                 </table>
-
-
-<!-- View User Details Popup -->
-<div id="viewUserModal">
-
-    <div class="modal-overlay-content">
-
-        <h3>User Details</h3>
-
-        <p><strong>Name:</strong> <span id="viewUserName"></span></p>
-
-        <p><strong>Email:</strong> <span id="viewUserEmail"></span></p>
-
-        <p><strong>Status:</strong> <span id="viewUserStatus"></span></p>
-
-        <p><strong>Joined:</strong> <span id="viewUserJoined"></span></p>
-
-        <button id="closeViewUserBtn" type="button">Close</button>
-
-    </div>
-
-</div>
-
 
             </section>
 
+            <!-- View User Details Popup -->
+            <div id="viewUserModal">
 
+                <div class="modal-overlay-content">
 
-             </main>
+                    <h3>User Details</h3>
+
+                    <p>
+                        <strong>Name:</strong>
+                        <span id="viewUserName"></span>
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        <span id="viewUserEmail"></span>
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        <span id="viewUserStatus"></span>
+                    </p>
+
+                    <p>
+                        <strong>Joined:</strong>
+                        <span id="viewUserJoined"></span>
+                    </p>
+
+                    <button id="closeViewUserBtn" type="button">
+                        Close
+                    </button>
+
+                </div>
+
+            </div>
+
+        </main>
 
     </div>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
- <script src="script.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
 </body>
 </html>
