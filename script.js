@@ -399,55 +399,101 @@ userSearch.addEventListener("input", filterUsers);
 userStatusFilter.addEventListener("change", filterUsers);
 
 
-// Revenue Analytics Chart
+// Revenue Analytics Chart - No external library needed
 
 const revenueCanvas = document.getElementById("revenueChart");
 
 if (revenueCanvas) {
-    const revenueCtx = revenueCanvas.getContext("2d");
+    const ctx = revenueCanvas.getContext("2d");
 
-    new Chart(revenueCtx, {
-        type: "line",
+    const labels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"];
+    const values = [1200, 1900, 1500, 2500, 2200, 3000, 3800];
 
-        data: {
-            labels: [
-                "Jan",
-                "Feb",
-                "Mar",
-                "Apr",
-                "May",
-                "Jun",
-                "Jul"
-            ],
+    function drawRevenueChart() {
+        const width = revenueCanvas.clientWidth || 600;
+        const height = revenueCanvas.clientHeight || 300;
+        const ratio = window.devicePixelRatio || 1;
 
-            datasets: [{
-                label: "Revenue ($)",
-                data: [1200, 1900, 1500, 2500, 2200, 3000, 3800],
-                borderColor: "#4f46e5",
-                backgroundColor: "rgba(79, 70, 229, 0.1)",
-                borderWidth: 3,
-                fill: true,
-                tension: 0.4
-            }]
-        },
+        revenueCanvas.width = width * ratio;
+        revenueCanvas.height = height * ratio;
 
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.clearRect(0, 0, width, height);
 
-            plugins: {
-                legend: {
-                    display: true
-                }
-            },
+        const left = 50;
+        const right = width - 20;
+        const top = 20;
+        const bottom = height - 35;
 
-            scales: {
-                y: {
-                    beginAtZero: true
-                }
-            }
+        const maxValue = 4000;
+        const chartHeight = bottom - top;
+        const chartWidth = right - left;
+
+        // Grid lines and Y-axis labels
+        ctx.font = "12px Arial";
+        ctx.fillStyle = "#64748b";
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1;
+
+        for (let i = 0; i <= 4; i++) {
+            const y = bottom - (chartHeight / 4) * i;
+
+            ctx.beginPath();
+            ctx.moveTo(left, y);
+            ctx.lineTo(right, y);
+            ctx.stroke();
+
+            ctx.fillText("$" + (i * 1000), 5, y + 4);
         }
-    });
+
+        const points = values.map((value, index) => ({
+            x: left + (chartWidth / (values.length - 1)) * index,
+            y: bottom - (value / maxValue) * chartHeight
+        }));
+
+        // Area fill
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, bottom);
+
+        points.forEach(point => {
+            ctx.lineTo(point.x, point.y);
+        });
+
+        ctx.lineTo(points[points.length - 1].x, bottom);
+        ctx.closePath();
+
+        ctx.fillStyle = "rgba(79, 70, 229, 0.12)";
+        ctx.fill();
+
+        // Revenue line
+        ctx.beginPath();
+        points.forEach((point, index) => {
+            if (index === 0) {
+                ctx.moveTo(point.x, point.y);
+            } else {
+                ctx.lineTo(point.x, point.y);
+            }
+        });
+
+        ctx.strokeStyle = "#4f46e5";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Points and month labels
+        points.forEach((point, index) => {
+            ctx.beginPath();
+            ctx.arc(point.x, point.y, 4, 0, Math.PI * 2);
+            ctx.fillStyle = "#4f46e5";
+            ctx.fill();
+
+            ctx.fillStyle = "#64748b";
+            ctx.textAlign = "center";
+            ctx.fillText(labels[index], point.x, height - 10);
+        });
+    }
+
+    drawRevenueChart();
+    window.addEventListener("resize", drawRevenueChart);
 }
 
 
